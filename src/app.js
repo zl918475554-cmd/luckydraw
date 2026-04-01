@@ -356,13 +356,14 @@ function spinWheel() {
     // 随机圈数 5-8 圈
     const spins = 5 + Math.random() * 3;
 
-    // 计算从当前角度到目标角度的增量，确保正向旋转
+    // 计算从当前角度到目标角度的增量
     let delta = targetAngle - state.currentRotation;
-    // 归一化到 [0, 2π) 范围，确保总是正向旋转
-    delta = ((delta % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI);
+    // 确保正向旋转（加完整的圈数，不改变 mod 2π 的值）
+    while (delta < spins * 2 * Math.PI) {
+        delta += 2 * Math.PI;
+    }
 
-    // 总旋转角度 = 圈数 + 到目标的角度
-    const totalRotation = spins * 2 * Math.PI + delta;
+    const totalRotation = delta;
 
     // 动画参数
     const duration = 4000;
@@ -382,16 +383,7 @@ function spinWheel() {
         if (progress < 1) {
             requestAnimationFrame(animate);
         } else {
-            // 动画结束 - 强制设置精确的目标位置，避免浮点数累积误差
-            // 确保 currentRotation % 2π = targetAngle % 2π
-            const fullRotations = Math.floor((startRotation + totalRotation) / (2 * Math.PI));
-            state.currentRotation = targetAngle + fullRotations * 2 * Math.PI;
-            drawWheel(); // 用精确位置重绘
-
-            state.isSpinning = false;
-            elements.spinBtn.disabled = false;
-
-            // 闪烁效果
+            // 动画结束 - 闪烁效果后显示结果
             flashResult(resultIndex);
         }
     }
@@ -401,12 +393,14 @@ function spinWheel() {
 
 // 闪烁结果
 function flashResult(index, count = 0) {
+    // 闪烁时高亮显示
+    drawWheel(count % 2 === 0 ? index : -1);
+
     if (count >= 6) {
         showResult(state.options[index].text);
         return;
     }
 
-    drawWheel(count % 2 === 0 ? index : -1);
     setTimeout(() => flashResult(index, count + 1), 200);
 }
 
@@ -414,6 +408,9 @@ function flashResult(index, count = 0) {
 function showResult(text) {
     elements.resultText.textContent = `🎉 恭喜！你抽到了：${text}`;
     elements.resultModal.style.display = 'flex';
+    // 弹窗显示后才允许再次转动
+    state.isSpinning = false;
+    elements.spinBtn.disabled = false;
 }
 
 // 关闭弹窗
@@ -647,11 +644,13 @@ function spinWheel() {
     const targetAngle = -Math.PI / 2 - (angleSum + targetAngleInSlice);
     const spins = 5 + Math.random() * 3;
 
-    // 计算从当前角度到目标角度的增量，确保正向旋转
+    // 计算从当前角度到目标角度的增量
     let delta = targetAngle - state.currentRotation;
-    // 归一化到 [0, 2π) 范围
-    delta = ((delta % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI);
-    const totalRotation = spins * 2 * Math.PI + delta;
+    // 确保正向旋转（加完整的圈数，不改变 mod 2π 的值）
+    while (delta < spins * 2 * Math.PI) {
+        delta += 2 * Math.PI;
+    }
+    const totalRotation = delta;
 
     const duration = 4000;
     const startTime = performance.now();
@@ -667,12 +666,7 @@ function spinWheel() {
         if (progress < 1) {
             requestAnimationFrame(animate);
         } else {
-            // 动画结束 - 强制设置精确的目标位置
-            const fullRotations = Math.floor((startRotation + totalRotation) / (2 * Math.PI));
-            state.currentRotation = targetAngle + fullRotations * 2 * Math.PI;
-            drawWheel();
-            state.isSpinning = false;
-            spinBtn.disabled = false;
+            // 动画结束
             flashResult(resultIndex);
         }
     }
@@ -682,12 +676,17 @@ function spinWheel() {
 
 function flashResult(index, count) {
     count = count === undefined ? 0 : count;
+    drawWheel(count % 2 === 0 ? index : -1);
+
     if (count >= 6) {
         resultText.textContent = '🎉 恭喜！你抽到了：' + state.options[index].text;
         resultModal.style.display = 'flex';
+        // 弹窗显示后才允许再次转动
+        state.isSpinning = false;
+        spinBtn.disabled = false;
         return;
     }
-    drawWheel(count % 2 === 0 ? index : -1);
+
     setTimeout(() => flashResult(index, count + 1), 200);
 }
 `;

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>幸运转盘</title>
+    <link rel="stylesheet" href="src/styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- 编辑模式 -->
+        <div id="edit-mode" class="mode">
+            <h1 class="app-title">幸运转盘</h1>
+
+            <!-- 标题输入 -->
+            <div class="form-group">
+                <label for="wheel-title">转盘标题</label>
+                <input type="text" id="wheel-title" placeholder="输入标题（最多20字）" maxlength="20">
+            </div>
+
+            <!-- 快速模板 -->
+            <div class="form-group">
+                <label>快速模板</label>
+                <div class="template-buttons">
+                    <button class="template-btn" data-template="food">今天吃什么</button>
+                    <button class="template-btn" data-template="todo">今天做什么</button>
+                    <button class="template-btn" data-template="weekend">周末去哪玩</button>
+                    <button class="template-btn" data-template="housework">家务分工</button>
+                    <button class="template-btn" data-template="punish">随机惩罚</button>
+                </div>
+            </div>
+
+            <!-- 选项列表 -->
+            <div class="form-group">
+                <label>选项列表 <span class="hint">(2-12个)</span></label>
+                <div id="options-list"></div>
+                <button id="add-option" class="add-btn">+ 添加选项</button>
+                <div id="options-error" class="error-msg"></div>
+            </div>
+
+            <!-- 主题选择 -->
+            <div class="form-group">
+                <label>主题风格</label>
+                <div class="theme-options">
+                    <label class="theme-option">
+                        <input type="radio" name="theme" value="classic" checked>
+                        <span class="theme-label theme-classic">经典</span>
+                    </label>
+                    <label class="theme-option">
+                        <input type="radio" name="theme" value="neon">
+                        <span class="theme-label theme-neon">霓虹</span>
+                    </label>
+                    <label class="theme-option">
+                        <input type="radio" name="theme" value="retro">
+                        <span class="theme-label theme-retro">复古</span>
+                    </label>
+                    <label class="theme-option">
+                        <input type="radio" name="theme" value="minimal">
+                        <span class="theme-label theme-minimal">极简</span>
+                    </label>
+                    <label class="theme-option">
+                        <input type="radio" name="theme" value="macaron">
+                        <span class="theme-label theme-macaron">马卡龙</span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- 生成按钮 -->
+            <button id="generate-btn" class="primary-btn">生成转盘</button>
+        </div>
+
+        <!-- 游玩模式 -->
+        <div id="play-mode" class="mode" style="display: none;">
+            <h2 id="display-title" class="wheel-title"></h2>
+
+            <!-- 转盘容器 -->
+            <div class="wheel-container">
+                <div class="pointer">▼</div>
+                <canvas id="wheel-canvas" width="400" height="400"></canvas>
+            </div>
+
+            <!-- 控制按钮 -->
+            <div class="play-controls">
+                <button id="spin-btn" class="primary-btn">开始转动</button>
+                <div class="secondary-controls">
+                    <button id="save-btn" class="secondary-btn">保存转盘</button>
+                    <button id="back-btn" class="secondary-btn">返回编辑</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 结果弹窗 -->
+        <div id="result-modal" class="modal" style="display: none;">
+            <div class="modal-content">
+                <div class="result-text" id="result-text"></div>
+                <div class="modal-buttons">
+                    <button id="spin-again-btn" class="primary-btn">再转一次</button>
+                    <button id="close-modal-btn" class="secondary-btn">关闭</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="src/app.js"></script>
+</body>
+</html>

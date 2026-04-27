@@ -249,8 +249,9 @@ function initThreeJS() {
 
     // 创建相机
     camera = new THREE.PerspectiveCamera(45, width / height, 0.1, 1000);
-    camera.position.set(0, 0, 8);
+    camera.position.set(0, 8, 0);
     camera.lookAt(0, 0, 0);
+    camera.up.set(0, 0, 1);
 
     // 创建渲染器
     renderer = new THREE.WebGLRenderer({
@@ -264,31 +265,31 @@ function initThreeJS() {
     container.appendChild(renderer.domElement);
 
     // 添加灯光
-    const ambientLight = new THREE.AmbientLight(0xffffff, 0.9);
+    const ambientLight = new THREE.AmbientLight(0xffffff, 0.95);
     scene.add(ambientLight);
 
     const directionalLight = new THREE.DirectionalLight(0xffffff, 0.8);
-    directionalLight.position.set(0, 0, 10);
+    directionalLight.position.set(0, 10, 5);
     directionalLight.lookAt(0, 0, 0);
     scene.add(directionalLight);
 
     const directionalLight2 = new THREE.DirectionalLight(0xffffff, 0.5);
-    directionalLight2.position.set(0, 0, -10);
+    directionalLight2.position.set(0, 10, -5);
     directionalLight2.lookAt(0, 0, 0);
     scene.add(directionalLight2);
 
     const pointLight1 = new THREE.PointLight(0xffffff, 0.6, 20);
-    pointLight1.position.set(0, 5, 5);
+    pointLight1.position.set(5, 5, 0);
     scene.add(pointLight1);
 
     const pointLight2 = new THREE.PointLight(0xffffff, 0.6, 20);
-    pointLight2.position.set(0, -5, 5);
+    pointLight2.position.set(-5, 5, 0);
     scene.add(pointLight2);
 
     // 指针位置的聚光灯，用于高亮选中区域
     pointerLight = new THREE.SpotLight(0xffffff, 1, 10, Math.PI / 8, 0.5, 1);
-    pointerLight.position.set(0, 3.5, 2);
-    pointerLight.target.position.set(0, 3.5, 0);
+    pointerLight.position.set(0, 10, -3.5);
+    pointerLight.target.position.set(0, 0, -3.5);
     scene.add(pointerLight);
     scene.add(pointerLight.target);
 
@@ -545,7 +546,7 @@ function renderLoop() {
 
     // 始终更新3D转盘旋转（确保非旋转状态下也正确）
     if (wheelGroup) {
-        wheelGroup.rotation.z = state.currentRotation;
+        wheelGroup.rotation.y = state.currentRotation;
         
         // 轻微的浮动动画，增加3D感
         const time = Date.now() * 0.001;
@@ -900,8 +901,9 @@ function initThreeJS() {
     scene.background = null;
 
     camera = new THREE.PerspectiveCamera(45, width / height, 0.1, 1000);
-    camera.position.set(0, 0, 8);
+    camera.position.set(0, 8, 0);
     camera.lookAt(0, 0, 0);
+    camera.up.set(0, 0, 1);
 
     renderer = new THREE.WebGLRenderer({
         antialias: true,
@@ -913,30 +915,30 @@ function initThreeJS() {
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     container.appendChild(renderer.domElement);
 
-    const ambientLight = new THREE.AmbientLight(0xffffff, 0.9);
+    const ambientLight = new THREE.AmbientLight(0xffffff, 0.95);
     scene.add(ambientLight);
 
     const directionalLight = new THREE.DirectionalLight(0xffffff, 0.8);
-    directionalLight.position.set(0, 0, 10);
+    directionalLight.position.set(0, 10, 5);
     directionalLight.lookAt(0, 0, 0);
     scene.add(directionalLight);
 
     const directionalLight2 = new THREE.DirectionalLight(0xffffff, 0.5);
-    directionalLight2.position.set(0, 0, -10);
+    directionalLight2.position.set(0, 10, -5);
     directionalLight2.lookAt(0, 0, 0);
     scene.add(directionalLight2);
 
     const pointLight1 = new THREE.PointLight(0xffffff, 0.6, 20);
-    pointLight1.position.set(0, 5, 5);
+    pointLight1.position.set(5, 5, 0);
     scene.add(pointLight1);
 
     const pointLight2 = new THREE.PointLight(0xffffff, 0.6, 20);
-    pointLight2.position.set(0, -5, 5);
+    pointLight2.position.set(-5, 5, 0);
     scene.add(pointLight2);
 
     pointerLight = new THREE.SpotLight(0xffffff, 1, 10, Math.PI / 8, 0.5, 1);
-    pointerLight.position.set(0, 3.5, 2);
-    pointerLight.target.position.set(0, 3.5, 0);
+    pointerLight.position.set(0, 10, -3.5);
+    pointerLight.target.position.set(0, 0, -3.5);
     scene.add(pointerLight);
     scene.add(pointerLight.target);
 
@@ -1141,7 +1143,7 @@ function renderLoop() {
     }
 
     if (wheelGroup) {
-        wheelGroup.rotation.z = state.currentRotation;
+        wheelGroup.rotation.y = state.currentRotation;
         
         const time = Date.now() * 0.001;
         wheelGroup.position.y = Math.sin(time * 0.5) * 0.02;

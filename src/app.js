@@ -264,20 +264,25 @@ function initThreeJS() {
     container.appendChild(renderer.domElement);
 
     // 添加灯光
-    const ambientLight = new THREE.AmbientLight(0xffffff, 0.6);
+    const ambientLight = new THREE.AmbientLight(0xffffff, 0.9);
     scene.add(ambientLight);
 
     const directionalLight = new THREE.DirectionalLight(0xffffff, 0.8);
-    directionalLight.position.set(5, 5, 5);
-    directionalLight.castShadow = true;
+    directionalLight.position.set(0, 0, 10);
+    directionalLight.lookAt(0, 0, 0);
     scene.add(directionalLight);
 
-    const pointLight1 = new THREE.PointLight(0xffffff, 0.5, 20);
-    pointLight1.position.set(-3, 3, 3);
+    const directionalLight2 = new THREE.DirectionalLight(0xffffff, 0.5);
+    directionalLight2.position.set(0, 0, -10);
+    directionalLight2.lookAt(0, 0, 0);
+    scene.add(directionalLight2);
+
+    const pointLight1 = new THREE.PointLight(0xffffff, 0.6, 20);
+    pointLight1.position.set(0, 5, 5);
     scene.add(pointLight1);
 
-    const pointLight2 = new THREE.PointLight(0xffffff, 0.3, 20);
-    pointLight2.position.set(3, -3, 3);
+    const pointLight2 = new THREE.PointLight(0xffffff, 0.6, 20);
+    pointLight2.position.set(0, -5, 5);
     scene.add(pointLight2);
 
     // 指针位置的聚光灯，用于高亮选中区域
@@ -368,7 +373,7 @@ function createWheelSlices() {
     sliceMeshes = [];
     textSprites = [];
 
-    let startAngle = state.currentRotation;
+    let startAngle = 0;
 
     state.options.forEach((opt, i) => {
         const sliceAngle = (opt.weight / totalWeight) * 2 * Math.PI;
@@ -419,9 +424,10 @@ function createWheelSlices() {
         // 创建材质（带高光效果）
         const material = new THREE.MeshStandardMaterial({
             color: colors[colorIndex],
-            metalness: 0.1,
-            roughness: 0.6,
-            flatShading: false
+            metalness: 0.0,
+            roughness: 0.8,
+            flatShading: false,
+            side: THREE.DoubleSide
         });
 
         const mesh = new THREE.Mesh(geometry, material);
@@ -530,11 +536,6 @@ function renderLoop() {
         state.currentRotation = state.currentRotation % (2 * Math.PI);
         if (state.currentRotation < 0) state.currentRotation += 2 * Math.PI;
 
-        // 更新3D转盘旋转
-        if (wheelGroup) {
-            wheelGroup.rotation.z = state.currentRotation;
-        }
-
         // 检查是否停止
         if (Math.abs(physicsState.angularVelocity) <= physicsState.minAngularVelocity) {
             physicsState.angularVelocity = 0;
@@ -542,8 +543,11 @@ function renderLoop() {
         }
     }
 
-    // 轻微的浮动动画，增加3D感
+    // 始终更新3D转盘旋转（确保非旋转状态下也正确）
     if (wheelGroup) {
+        wheelGroup.rotation.z = state.currentRotation;
+        
+        // 轻微的浮动动画，增加3D感
         const time = Date.now() * 0.001;
         wheelGroup.position.y = Math.sin(time * 0.5) * 0.02;
     }
@@ -909,20 +913,25 @@ function initThreeJS() {
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     container.appendChild(renderer.domElement);
 
-    const ambientLight = new THREE.AmbientLight(0xffffff, 0.6);
+    const ambientLight = new THREE.AmbientLight(0xffffff, 0.9);
     scene.add(ambientLight);
 
     const directionalLight = new THREE.DirectionalLight(0xffffff, 0.8);
-    directionalLight.position.set(5, 5, 5);
-    directionalLight.castShadow = true;
+    directionalLight.position.set(0, 0, 10);
+    directionalLight.lookAt(0, 0, 0);
     scene.add(directionalLight);
 
-    const pointLight1 = new THREE.PointLight(0xffffff, 0.5, 20);
-    pointLight1.position.set(-3, 3, 3);
+    const directionalLight2 = new THREE.DirectionalLight(0xffffff, 0.5);
+    directionalLight2.position.set(0, 0, -10);
+    directionalLight2.lookAt(0, 0, 0);
+    scene.add(directionalLight2);
+
+    const pointLight1 = new THREE.PointLight(0xffffff, 0.6, 20);
+    pointLight1.position.set(0, 5, 5);
     scene.add(pointLight1);
 
-    const pointLight2 = new THREE.PointLight(0xffffff, 0.3, 20);
-    pointLight2.position.set(3, -3, 3);
+    const pointLight2 = new THREE.PointLight(0xffffff, 0.6, 20);
+    pointLight2.position.set(0, -5, 5);
     scene.add(pointLight2);
 
     pointerLight = new THREE.SpotLight(0xffffff, 1, 10, Math.PI / 8, 0.5, 1);
@@ -990,7 +999,7 @@ function createWheelSlices() {
     const colors = themes[state.theme];
     const totalWeight = state.options.reduce((sum, opt) => sum + opt.weight, 0);
 
-    let startAngle = state.currentRotation;
+    let startAngle = 0;
 
     state.options.forEach((opt, i) => {
         const sliceAngle = (opt.weight / totalWeight) * 2 * Math.PI;
@@ -1034,9 +1043,10 @@ function createWheelSlices() {
 
         const material = new THREE.MeshStandardMaterial({
             color: colors[colorIndex],
-            metalness: 0.1,
-            roughness: 0.6,
-            flatShading: false
+            metalness: 0.0,
+            roughness: 0.8,
+            flatShading: false,
+            side: THREE.DoubleSide
         });
 
         const mesh = new THREE.Mesh(geometry, material);
@@ -1124,10 +1134,6 @@ function renderLoop() {
         state.currentRotation = state.currentRotation % (2 * Math.PI);
         if (state.currentRotation < 0) state.currentRotation += 2 * Math.PI;
 
-        if (wheelGroup) {
-            wheelGroup.rotation.z = state.currentRotation;
-        }
-
         if (Math.abs(physicsState.angularVelocity) <= physicsState.minAngularVelocity) {
             physicsState.angularVelocity = 0;
             onSpinComplete();
@@ -1135,6 +1141,8 @@ function renderLoop() {
     }
 
     if (wheelGroup) {
+        wheelGroup.rotation.z = state.currentRotation;
+        
         const time = Date.now() * 0.001;
         wheelGroup.position.y = Math.sin(time * 0.5) * 0.02;
     }

@@ -301,9 +301,17 @@ input[type="text"]:focus {
     text-shadow: 0 2px 4px rgba(0,0,0,0.2);
 }
 
-#wheel-canvas {
+#wheel-3d-container {
+    width: 400px;
+    height: 400px;
     max-width: 100%;
-    height: auto;
+    position: relative;
+}
+
+#wheel-3d-container canvas {
+    width: 100% !important;
+    height: 100% !important;
+    display: block;
 }
 
 /* 控制按钮 */
